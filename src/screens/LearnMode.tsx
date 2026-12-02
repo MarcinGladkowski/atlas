@@ -12,6 +12,7 @@ import { MAX_BOX } from '../game/srs';
 export function LearnMode({ items }: { data: RegionData; items: Item[] }) {
   const t = useT();
   const lang = useSettings((s) => s.lang);
+  const hoverNames = useSettings((s) => s.hoverNames);
   const stats = useProgress((s) => s.stats);
   const configure = useMapConfig((s) => s.configure);
   const [selected, setSelected] = useState<Item | null>(null);
@@ -33,13 +34,13 @@ export function LearnMode({ items }: { data: RegionData; items: Item[] }) {
       marks: selected ? { [selected.key]: 'selected' } : {},
       labels,
       focus: selected && focusKey ? { bbox: selected.bbox, key: focusKey, maxZoom: 5, padding: panelPadding() } : null,
-      tooltip: (item) => (items.includes(item) ? itemName(item, lang) : null),
+      tooltip: (item) => (hoverNames && items.includes(item) ? itemName(item, lang) : null),
       onPick: (hits) => {
         const hit = hits.find((h) => items.includes(h));
         setSelected(hit ?? null);
       },
     });
-  }, [items, cats, selected, showAll, lang, focusKey, configure]);
+  }, [items, cats, selected, showAll, lang, hoverNames, focusKey, configure]);
 
   const filtered = useMemo(() => {
     const q = normalize(query);

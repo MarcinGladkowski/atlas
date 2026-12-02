@@ -10,6 +10,7 @@ export function Results({ data, result }: { data: RegionData; result: RoundResul
   const t = useT();
   const lang = useSettings((s) => s.lang);
   const categories = useSettings((s) => s.categories);
+  const hoverNames = useSettings((s) => s.hoverNames);
   const start = useGame((s) => s.start);
   const home = useGame((s) => s.home);
   const configure = useMapConfig((s) => s.configure);
@@ -31,9 +32,9 @@ export function Results({ data, result }: { data: RegionData; result: RoundResul
       hover: true,
       marks,
       labels: missed.map((a) => ({ item: a.item, text: itemName(a.item, lang), tone: 'wrong' as const })),
-      tooltip: (item) => itemName(item, lang),
+      tooltip: hoverNames ? (item) => itemName(item, lang) : undefined,
     });
-  }, [result, missed, lang, configure]);
+  }, [result, missed, lang, hoverNames, configure]);
 
   const pool = data.items.filter((i) => categories.includes(i.cat));
   const playMode = result.mode;

@@ -12,7 +12,9 @@ interface SettingsState {
   count: number;
   answerStyle: AnswerStyle;
   timedSeconds: number;
-  set: (patch: Partial<Omit<SettingsState, 'set' | 'toggleCategory'>>) => void;
+  /** Show a place's name while hovering it on the map (Explore and Results). */
+  hoverNames: boolean;
+  set:(patch: Partial<Omit<SettingsState, 'set' | 'toggleCategory'>>) => void;
   toggleCategory: (c: Category) => void;
 }
 
@@ -28,7 +30,8 @@ export const useSettings = create<SettingsState>()(
       count: 10,
       answerStyle: 'choices',
       timedSeconds: 60,
-      set: (patch) => set(patch),
+      hoverNames: true,
+      set:(patch) => set(patch),
       toggleCategory: (c) =>
         set((s) => ({
           categories: s.categories.includes(c) ? s.categories.filter((x) => x !== c) : [...s.categories, c],

@@ -138,6 +138,13 @@ export function Home({ data }: { data: RegionData }) {
               onChange={(v) => settings.set({ timedSeconds: v })}
             />
           </Row>
+          <Row label={t.hoverNames}>
+            <Segmented
+              value={settings.hoverNames}
+              options={[[true, t.on], [false, t.off]]}
+              onChange={(v) => settings.set({ hoverNames: v })}
+            />
+          </Row>
         </div>
       </Section>
 

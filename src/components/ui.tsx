@@ -22,7 +22,7 @@ export function QuestionCard({ children }: { children: ReactNode }) {
   );
 }
 
-export function Segmented<T extends string | number>({
+export function Segmented<T extends string | number | boolean>({
   value,
   options,
   onChange,
