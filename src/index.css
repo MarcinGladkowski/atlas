@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Names drawn on the map (HTML markers, so no font server is needed). */
+.map-label {
+  pointer-events: none;
+  white-space: nowrap;
+  font: 600 12px/1.2 var(--font-sans);
+  color: #2b2a27;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+.map-label--correct { background: #3fae5a; color: #fff; font-size: 14px; }
+.map-label--wrong { background: #e05545; color: #fff; font-size: 14px; }
+.map-label--target { background: #f2a516; color: #fff; font-size: 14px; }
+.map-label--selected { background: #5b7cfa; color: #fff; font-size: 14px; z-index: 2; }
+
+.maplibregl-ctrl-attrib { font-size: 10px; }
