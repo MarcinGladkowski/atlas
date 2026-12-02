@@ -16,6 +16,16 @@ npm run dev
 
 The browser opens at http://localhost:5173. Everything, including the map, is served locally; no tile server or internet connection is needed after `npm install`.
 
+## Deploy to Cloudflare Pages
+
+The app is a static site: `npm run build` writes it to `dist/`, and nothing needs a server.
+
+```bash
+npm run build                 # type-checks and writes dist/
+cf auth login                 # once, to sign in to Cloudflare
+npm run deploy                # builds, then runs: cf pages deploy dist
+```
+
 ## Game modes
 
 | Mode | How it works |
