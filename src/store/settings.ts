@@ -14,6 +14,8 @@ interface SettingsState {
   timedSeconds: number;
   /** Show a place's name while hovering it on the map (Explore and Results). */
   hoverNames: boolean;
+  /** Item keys the player unticked in the place picker. */
+  excluded: string[];
   set:(patch: Partial<Omit<SettingsState, 'set' | 'toggleCategory'>>) => void;
   toggleCategory: (c: Category) => void;
 }
@@ -31,6 +33,7 @@ export const useSettings = create<SettingsState>()(
       answerStyle: 'choices',
       timedSeconds: 60,
       hoverNames: true,
+      excluded: [],
       set:(patch) => set(patch),
       toggleCategory: (c) =>
         set((s) => ({

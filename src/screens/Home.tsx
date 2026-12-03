@@ -7,6 +7,7 @@ import { isMastered, useProgress } from '../store/progress';
 import { useSettings } from '../store/settings';
 import { ALL_CATEGORIES, type Mode, type RegionData } from '../types';
 import { Panel, Segmented } from '../components/ui';
+import { PlacePicker } from '../components/PlacePicker';
 
 const MODE_ICONS: Record<Mode, string> = { learn: '🧭', find: '📍', name: '🏷️', timed: '⏱️' };
 
@@ -18,11 +19,12 @@ export function Home({ data }: { data: RegionData }) {
   const start = useGame((s) => s.start);
   const configure = useMapConfig((s) => s.configure);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [picking, setPicking] = useState(false);
 
-  const pool = useMemo(
-    () => data.items.filter((i) => settings.categories.includes(i.cat)),
-    [data, settings.categories],
-  );
+  const pool = useMemo(() => {
+    const excludedSet = new Set(settings.excluded);
+    return data.items.filter((i) => settings.categories.includes(i.cat) && !excludedSet.has(i.key));
+  }, [data, settings.categories, settings.excluded]);
 
   useEffect(() => {
     configure({ active: settings.categories, hover: true });
@@ -41,6 +43,7 @@ export function Home({ data }: { data: RegionData }) {
   const empty = pool.length === 0;
 
   return (
+    <>
     <Panel side="left">
       <p className="text-sm text-stone-500">{t.tagline}</p>
 
@@ -94,7 +97,13 @@ export function Home({ data }: { data: RegionData }) {
             );
           })}
         </div>
-        {empty && <p className="mt-2 text-sm text-red-600">{t.pickCategory}</p>}
+        {empty && <p className="mt-2 text-sm text-red-600">{settings.categories.length ? t.pickPlaces : t.pickCategory}</p>}
+        <button
+          onClick={() => setPicking(true)}
+          className="mt-2 text-xs font-semibold text-emerald-700 underline-offset-2 hover:underline"
+        >
+          {t.choosePlaces}
+        </button>
       </Section>
 
       <Section title={t.chooseMode}>
@@ -163,6 +172,8 @@ export function Home({ data }: { data: RegionData }) {
         </button>
       </div>
     </Panel>
+    {picking && <PlacePicker items={data.items} onClose={() => setPicking(false)} />}
+    </>
   );
 }
 
