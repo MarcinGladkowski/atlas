@@ -45,10 +45,11 @@ Every place sits in a box from 0 to 5 (Leitner system). A right answer moves it 
 
 ```
 public/data/africa/     Map data per region (GeoJSON, generated)
-scripts/prepare_data.py Builds the map data from Natural Earth
+scripts/prepare_data.py Builds the Africa map data from Natural Earth
+scripts/prepare_americas.py Builds the Americas map data (reuses prepare_data.py)
 src/
   components/MapView.tsx  MapLibre map drawn from local GeoJSON only
-  data/regions.ts         Scopes (Africa now; Europe, Asia, Americas, World ready to add)
+  data/regions.ts         Scopes (Africa and Americas now; Europe, Asia, World ready to add)
   data/loadRegion.ts      Loads a region's GeoJSON into game items
   game/srs.ts             Spaced repetition (box weights, picking questions)
   game/answers.ts         Typed-answer matching and multiple-choice options
@@ -62,7 +63,7 @@ Stack: Vite, React, TypeScript, MapLibre GL JS, Zustand, Tailwind CSS.
 ## Adding a new region
 
 1. Add curated lists for the region in `scripts/prepare_data.py` (each place has an English name, a Polish name and the Natural Earth names it is built from) and point `REGION`/bboxes at it.
-2. Run `npm run data` (needs Python 3). It downloads Natural Earth once into `.natural-earth/` and writes `public/data/<region>/`.
+2. Run `npm run data` for Africa or `npm run data:americas` for the Americas (needs Python 3). It downloads Natural Earth once into `.natural-earth/` and writes `public/data/<region>/`.
 3. Set `available: true` for the region in `src/data/regions.ts`.
 
 ## Data

@@ -285,6 +285,26 @@ def finish_polygons(raw, out, simplify, clip=None, label=True, dissolve=None):
     mapshaper(args)
 
 
+def collect(features, table, name_key, cat, default_kind, region_filter=None):
+    by_name = {}
+    for f in features:
+        p = f["properties"]
+        if region_filter and not region_filter(p):
+            continue
+        by_name.setdefault(p[name_key], []).append(f["geometry"])
+    out = []
+    for fid, row in table.items():
+        en, pl, names = row[0], row[1], row[2]
+        kind = row[3] if len(row) > 3 else default_kind
+        geoms = [g for n in names for g in by_name.get(n, [])]
+        if not geoms:
+            print("WARNING: missing", cat, fid)
+            continue
+        geom = merge_geoms(geoms)
+        out.append(feature(fid, en, pl, cat, kind, geom, area=round(geom_area(geom))))
+    return out
+
+
 def main():
     ne_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, ".natural-earth")
     os.makedirs(ne_dir, exist_ok=True)
@@ -355,25 +375,6 @@ def main():
                "-o", os.path.join(OUT, "rivers.geojson"), "format=geojson", "precision=0.001", "force"])
 
     # --- polygons from lookup tables -----------------------------------------
-    def collect(features, table, name_key, cat, default_kind, region_filter=None):
-        by_name = {}
-        for f in features:
-            p = f["properties"]
-            if region_filter and not region_filter(p):
-                continue
-            by_name.setdefault(p[name_key], []).append(f["geometry"])
-        out = []
-        for fid, row in table.items():
-            en, pl, names = row[0], row[1], row[2]
-            kind = row[3] if len(row) > 3 else default_kind
-            geoms = [g for n in names for g in by_name.get(n, [])]
-            if not geoms:
-                print("WARNING: missing", cat, fid)
-                continue
-            geom = merge_geoms(geoms)
-            out.append(feature(fid, en, pl, cat, kind, geom, area=round(geom_area(geom))))
-        return out
-
     lakes = collect(load(ne_dir, "ne_50m_lakes"), LAKES, "name", "lakes", "lake")
     raw = os.path.join(tmp, "lakes.json")
     write_raw(raw, lakes)
