@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MapView } from './components/MapView';
 import { TopBar } from './components/TopBar';
+import { Scooter } from './components/Scooter';
 import { Home } from './screens/Home';
 import { LearnMode } from './screens/LearnMode';
 import { FindMode } from './screens/FindMode';
@@ -67,6 +68,8 @@ export default function App() {
       )}
       {data && screen.name === 'play' && screen.mode === 'name' && <NameMode key={screen.round} data={data} items={screen.items} />}
       {data && screen.name === 'results' && <Results data={data} result={screen.result} />}
+
+      <Scooter />
     </div>
   );
 }
